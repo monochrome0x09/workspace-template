@@ -1,33 +1,10 @@
 {
-  "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    }
-  },
   "env": {
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "600000"
   },
   "advisorModel": "opus",
-  "enabledPlugins": {
-    "caveman@caveman": true
-  },
   "model": "opus",
   "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "async": true,
-            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/install_pkgs.sh"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
